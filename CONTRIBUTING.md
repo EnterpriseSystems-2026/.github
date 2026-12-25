@@ -8,17 +8,17 @@ Keep shared plans, requirements, testing guidance and diagrams in [prescription-
 
 | Branch | Purpose | GitHub rules |
 | --- | --- | --- |
-| `main` | Default branch and stable releases | Pull request with one approving review. No direct pushes, force pushes or deletion. |
+| `main` | Default branch and stable releases | Pull request from dev. The minimum approval count is temporarily zero. No direct pushes, force pushes or deletion. |
 | `dev` | Integrated work for the next release | Pull request required. No direct pushes, force pushes or deletion. No minimum approvals during initial setup. |
 | `feature/KAN-123-short-name` | One reviewable change | Branch from the latest dev before editing. Open a pull request back to dev. |
 
 ## Choose the Jira key before editing
 
-- Use a story, task or subtask key for independent work. For example, a revision of the context diagram belongs on `feature/KAN-17-revise-system-context`.
-- Use an epic key for a small shared change spanning multiple stories. Split large epics into short branches for each independently reviewable item.
+- Prefer the user story key and a short feature name, such as `feature/KAN-8-confirm-prescription`. For a separately tracked task or subtask, use its own key and link the parent story in the PR.
+- When one change spans several stories and belongs to an epic, use the epic key and a short description, such as `feature/KAN-15-epic-release-workflow`. Split large epics into independently reviewable changes.
 - Use the same key in each affected repository. Keep the description short, lowercase and hyphenated. Avoid unrelated edits and long-lived epic branches.
 
-Request peer review on dev whenever possible. Once a second reviewer has write access, consider requiring one approval on dev too. The author cannot approve their own release. The branch name format and the choice of PR source are team conventions. GitHub enforces the protected branch rules above. Required automated checks can be added after real workflows exist.
+Request peer review whenever possible. GitHub requires pull requests on both branches. The team checks branch names and verifies that every release PR comes from this repository's dev branch. A zero approval count applies to all PRs targeting main, so check the source before merging.
 
 ## Link work to Jira
 
@@ -46,11 +46,11 @@ Example commit message and PR title — **KAN-8 Confirm a prescription without d
 - **Check the feature branch.** For diagrams, reopen the editable file, inspect the exported preview, verify labels and connectors, and check the diagram against the acceptance criteria. For documents, check formatting, links and references. For code, run the relevant build and tests. Record actual results and any unverified checks in the PR.
 - Select **dev** as the base for feature PRs. GitHub may suggest main because it is the default. Review the diff, run the relevant checks and squash the feature PR with the Jira key in the title.
 - **Verify the integrated result on dev** before proposing a release. Resolve failures through another feature PR. Never promote a feature branch directly into main.
-- For a release, open a PR from **dev into main**. List included Jira keys, linked PRs, matching repository revisions, migration order and verification results. Obtain one eligible teammate's approval. Use a merge commit to preserve shared history between the long-lived branches.
-- **Wiki navigation.** Link to the shared documentation index and label dev links as drafts. Publish release content only after main approval.
+- For a release, open a PR from **dev into main**. List included Jira keys, linked PRs, matching repository revisions, migration order and verification results. Use a merge commit to preserve shared history. Verify that main and dev have identical files, then fast-forward local checkouts.
+- **Wiki navigation.** Link to the shared documentation index and label dev links as drafts. Publish release content after the main merge.
 - Delete only merged short-lived branches. If a change lands on main outside the release path, bring it back to dev through a PR. Never reset a shared branch to reconcile changes.
 
 ## Maintainer checklist
 
-- In GitHub, open **Settings → Rules → Rulesets** to inspect **Protect main** and **Protect dev**. Both target exact branch names. Keep at least one eligible reviewer available before releasing.
+- In GitHub, open **Settings → Rules → Rulesets** to inspect **Protect main** and **Protect dev**. Both target exact branch names. When the team decides to restore independent approval, set required approvals on Protect main to one across all six repositories.
 - In Jira, have an administrator connect **GitHub for Atlassian** to the correct site and organisation. Select the four implementation repositories and verify the first real branch appears in Jira. A chat connection to Atlassian alone does not sync GitHub activity. See [Atlassian's linking guide](https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app).
