@@ -21,6 +21,8 @@ A staff member at Store A verifies a customer’s ID and confirms one item. Stoc
 
 ## Delivery plan
 
+[KAN-17 system context diagram and editable draw.io source](https://github.com/EnterpriseSystems-2026/.github/tree/main/design/system-context)
+
 [Design plan and diagram backlog](https://github.com/EnterpriseSystems-2026/.github/blob/main/Design-plan.md)
 
 [Scrum workflow and Gantt chart](https://github.com/EnterpriseSystems-2026/.github/blob/main/Scrum-and-release-plan.md) · [Project wiki](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki)

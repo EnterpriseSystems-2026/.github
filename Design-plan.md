@@ -1,6 +1,8 @@
 # System analysis and design plan
 
-**Planning only.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. No diagram is represented here as completed. Review the current coursework brief before committing to the full list.
+**KAN-17** · [Review the system context diagram](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/System-context) · [Edit the draw.io source](https://github.com/EnterpriseSystems-2026/.github/blob/main/design/system-context/KAN-17-System-Context.drawio)
+
+**Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. KAN-17 is available as a draft pending review. Review the current coursework brief before committing to the full list.
 
 ## Design work by sprint
 
