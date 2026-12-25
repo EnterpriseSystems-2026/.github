@@ -4,7 +4,9 @@
 
 **KAN-18** · [Review the paper process and assumptions](design/as-is/README.md) · [Editable BPMN](design/as-is/KAN-18-AS-IS.drawio) · [View PNG](design/as-is/KAN-18-AS-IS.png)
 
-**Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. The [KAN-17 walkthrough](design/system-context/README.md#kan-17-walkthrough) and KAN-18 draft await team review. Review the current coursework brief before committing to the full list.
+**KAN-16** · [Proposed supply and reporting processes](design/to-be/README.md) · [Editable two-page BPMN](design/to-be/KAN-16-TO-BE.drawio)
+
+**Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. The [KAN-17 walkthrough](design/system-context/README.md#kan-17-walkthrough), [KAN-18 walkthrough](design/as-is/README.md#kan-18-walkthrough) and KAN-16 draft await team review. Review the current coursework brief before committing to the full list.
 
 ## Design work by sprint
 

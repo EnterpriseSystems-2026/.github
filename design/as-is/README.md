@@ -27,6 +27,10 @@ Drugs 4U uses paper processes. The working brief describes the proposed system b
 
 Suppose staff reduce the card balance from ten to nine and the customer leaves before handover. Returning the item to the shelf restores the physical count to ten. The card still shows nine unless someone corrects it. This is a possible failure, not an observed incident.
 
-For KAN-16, show how one completed supply and one stock reduction stay together. Keep automated ID prompts and low-stock warnings in the proposed process. Managers initiate reports separately.
+## KAN-18 walkthrough
+
+The four paths start with a customer request. Only the successful path reaches both the stock card and the counter log. A failed match or failed ID stops at the counter. A shortage crosses back from stock staff to counter staff before the customer receives an explanation. Each path ends once. The five dashed exchanges cross the customer boundary.
+
+**Review decision** — Retain this as a provisional baseline. It covers the paper handoffs for KAN-4 and KAN-8. The separate staff roles, order of entries and full-quantity rule still require confirmation. The brief does not establish that the store currently performs each check. [KAN-16](../to-be/README.md) combines the two entries and adds cancellation, system warnings and a separate reporting process.
 
 **Draft for team review.** Record answers and decisions on KAN-18. To edit, download the raw source, open it in draw.io via **File → Open From → Device**, then export the PNG with the same filename.
