@@ -6,7 +6,15 @@ Use the [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/softwar
 
 ## Gantt chart
 
-**Proposed dates only.** The first two iterations target a demonstrable prototype. The third depends on capacity and feedback. Confirm holiday availability before committing dates. No bar represents completed work.
+**Two planned sprints, 24 points.** Dates follow the UK calendar. Estimates are a starting point for refinement. Neither sprint was active when this plan was recorded. The period after 24 January is a buffer for feedback and submission preparation.
+
+| Jira epic | Sprint 1 · 28 Dec 2026–10 Jan 2027 | Sprint 2 · 11–24 Jan 2027 |
+| --- | --- | --- |
+| [KAN-11](https://enterprisesystems-2026.atlassian.net/browse/KAN-11) Customer records | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) Verify customer (3), [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) Review record (3) | — |
+| [KAN-12](https://enterprisesystems-2026.atlassian.net/browse/KAN-12) Fulfilment | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) Required ID check (3) | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) Confirm once (5) |
+| [KAN-13](https://enterprisesystems-2026.atlassian.net/browse/KAN-13) Inventory | [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) Store and batch stock (3) | [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) Low-stock warning (2) |
+| [KAN-14](https://enterprisesystems-2026.atlassian.net/browse/KAN-14) Reporting | — | [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) Investigate prescriptions (5) |
+| **Total** | **12 points** | **12 points** |
 
 ```mermaid
 gantt
@@ -17,13 +25,13 @@ gantt
     todayMarker off
     section Sprint 1
     Customer and inventory lookup     :s1, 2026-12-28, 14d
-    First integrated journey          :j1, 2027-01-04, 7d
+    Required ID check          :j1, 2027-01-04, 7d
     Review and retrospective          :milestone, r1, 2027-01-10, 0d
     section Sprint 2
-    Verification and stock controls   :s2, after s1, 14d
+    Confirmation and stock controls   :s2, after s1, 14d
     Reports and acceptance checks     :j2, 2027-01-11, 14d
     Core demo and retrospective       :milestone, r2, 2027-01-24, 0d
-    section Optional Sprint 3
+    section Contingency
     Feedback and release checks       :s3, after s2, 14d
     Release target                    :milestone, rel, 2027-02-05, 0d
     section Assessment
@@ -34,12 +42,12 @@ gantt
 
 | Window | Proposed scope | Review question |
 | --- | --- | --- |
-| 28 Dec 2026–10 Jan 2027 | KAN-4 customer verification, KAN-5 history and KAN-6 stock. Include a small part of KAN-7 and KAN-8 if capacity permits. | Can staff identify the right customer and see the right store balance? Show one blocked and one successful path if integrated. |
-| 11–24 Jan | Finish KAN-7 ID checks and KAN-8 confirmation. Include KAN-9 warnings and KAN-10 reports. | Do refusal, retry and competing requests produce the correct totals? Can another member repeat the demo? |
-| 25 Jan–7 Feb, optional | Select improvements from actual feedback. Aim to verify the release by 5 Feb, before semester closure on 6 Feb. | What changed because of feedback? Can the team reproduce the release from the recorded revisions? |
+| 28 Dec 2026–10 Jan 2027 | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) customer verification, [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) history and [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) stock. Include [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) product ID checks. | Can staff identify the right customer and see the right store balance? Check that flagged products prompt staff and unflagged ones do not. |
+| 11–24 Jan | Complete [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) confirmation. Include [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) warnings and [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) reports. | Do refusal, retry and competing requests produce the correct totals? Can another member repeat the demo? |
+| 25 Jan–7 Feb, buffer | Select improvements from actual feedback. Aim to verify the release by 5 Feb, before semester closure on 6 Feb. | What changed because of feedback? Can the team reproduce the release from the recorded revisions? |
 | 8–10 Feb | Verify submission packaging and individual evidence. Both assessments are due 10 February 2027. | Have the team checked the upload time, forms, files and receipts? |
 
-If only two sprints are available, include installation and handover in Sprint 2. Keep partially delivered stories open. A sprint date alone never changes a ticket's status.
+Include installation and handover in Sprint 2. Verify the ID check again with real confirmation. The buffer is outside Jira sprints. Keep partially delivered stories open. A sprint date alone never changes a ticket's status.
 
 ## Jira workflow
 
@@ -71,7 +79,7 @@ Confirm the Product Owner and Scrum Master with the team. The project lead coord
 
 ## Traceability and completion
 
-For example, US05 maps to KAN-8. Use a branch such as `feature/KAN-8-confirm-prescription` when implementation is authorised. Include the Jira key in the commit and PR title. Follow the [branch rules](https://github.com/EnterpriseSystems-2026/.github/blob/main/CONTRIBUTING.md) for feature PRs into dev and reviewed releases into main.
+For example, US05 maps to [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8). Use a branch such as `feature/KAN-8-confirm-prescription` when implementation is authorised. Include the Jira key in the commit and PR title. Follow the [branch rules](https://github.com/EnterpriseSystems-2026/.github/blob/main/CONTRIBUTING.md) for feature PRs into dev and reviewed releases into main.
 
 Before closing a story, check every acceptance criterion, link related PRs across repositories, record peer review and tests, update relevant documentation and verify the delivery target. Merging a PR alone does not prove deployment. Where production access is unavailable, agree the assessed target explicitly and record the actual environment.
 
