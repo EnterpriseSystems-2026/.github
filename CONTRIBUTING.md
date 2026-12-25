@@ -8,31 +8,31 @@ Use the same workflow in the API, web, database and Playwright repositories. The
 | --- | --- | --- |
 | `main` | Default branch and stable releases | Pull request with one approving review. No direct pushes, force pushes or deletion. |
 | `dev` | Integrated work for the next release | Pull request required. No direct pushes, force pushes or deletion. No minimum approvals during initial setup. |
-| `feature/KEY-123-short-name` | One Jira story | Start from the latest dev and open a pull request back to dev. |
-| `fix/KEY-123-short-name` or `docs/KEY-123-short-name` | Defect or documentation work | Follow the same review path as a feature. |
+| `feature/KAN-123-short-name` | One Jira story | Start from the latest dev and open a pull request back to dev. |
+| `fix/KAN-123-short-name` or `docs/KAN-123-short-name` | Defect or documentation work | Follow the same review path as a feature. |
 
 Request peer review on dev whenever possible. Once a second reviewer has write access, consider requiring one approval on dev too. The author cannot approve their own release. The branch name format and the choice of PR source are team conventions. GitHub enforces the protected branch rules above. Required automated checks can be added after real workflows exist.
 
 ## Link work to Jira
 
-1. Find or create the story in the correct Jira project. Keep the analysis ID such as US05 in the description. Use Jira's actual uppercase key in Git. The example `PMS-42` is fictional.
+1. Find or create the story in the correct Jira project. Keep the analysis ID such as US05 in the description. Use Jira's actual uppercase key in Git. The Prescription Management System project uses KAN. For example, US05 maps to `KAN-8`.
 2. Include the same key in the branch, commit message and pull request title. If the story spans repositories, reuse the key and vary the descriptive suffix. If Jira assigns subtasks, use the key of the work item being implemented.
 3. In the PR description include the Jira link, acceptance criteria covered, test results or outstanding checks, and related PRs. Use fictional data. Exclude secrets and private assessment material.
 4. Check the Jira work item's Development panel for the branch, commit and PR. Only mark the story complete when the agreed acceptance criteria pass across the affected repositories.
 
 ### Example for a clean working tree
 
-Replace `PMS-42` with a real key before running these commands. If `git status` shows pending work, preserve it on the appropriate branch first.
+This example uses US05. Substitute the key and short name of your own work item. If `git status` shows pending work, preserve it on the appropriate branch first.
 
 ```sh
 git status
 git switch dev
 git pull --ff-only origin dev
-git switch -c feature/PMS-42-confirm-prescription
+git switch -c feature/KAN-8-confirm-prescription
 git push -u origin HEAD
 ```
 
-Example commit message and PR title — **PMS-42 Confirm a prescription without duplicate stock deductions**.
+Example commit message and PR title — **KAN-8 Confirm a prescription without duplicate stock deductions**.
 
 ## Merge and release
 
