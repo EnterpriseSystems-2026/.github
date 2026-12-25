@@ -9,9 +9,11 @@ We’re designing a prototype to help pharmacy staff verify a customer, process 
 | Area | Repository | Purpose |
 | --- | --- | --- |
 | Backend | [prescription-management-api](https://github.com/EnterpriseSystems-2026/prescription-management-api) | Project documentation today. Planned ASP.NET Core Web API on .NET 10, business rules and EF Core Code First migrations. |
-| Frontend | `prescription-management-web` · Private, README only | Staff screens for customer lookup, ID checks, inventory and reporting. |
-| Database | `prescription-management-db` · Private, README only | MySQL 8.4 data model, setup notes and fictional datasets. The API will own schema migrations. |
-| Playwright | `prescription-management-e2e` · Private, README only | TypeScript browser tests covering staff workflows across the frontend, API and database. |
+| Frontend | [prescription-management-web](https://github.com/EnterpriseSystems-2026/prescription-management-web) | Staff screens for customer lookup, ID checks, inventory and reporting. |
+| Database | [prescription-management-db](https://github.com/EnterpriseSystems-2026/prescription-management-db) | MySQL 8.4 data model, setup notes and fictional datasets. The API will own schema migrations. |
+| Playwright | [prescription-management-e2e](https://github.com/EnterpriseSystems-2026/prescription-management-e2e) | TypeScript browser tests covering staff workflows across the frontend, API and database. |
+
+[Branching, pull requests and Jira guidance](https://github.com/EnterpriseSystems-2026/.github/blob/main/CONTRIBUTING.md)
 
 ## First end-to-end scenario
 
