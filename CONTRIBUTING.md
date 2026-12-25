@@ -1,6 +1,6 @@
 # Contributing to the Prescription Management System
 
-Use the same workflow in the API, web, database and Playwright repositories. The organisation profile repository is separate.
+Use **feature branch → dev → main** in the API, web, database, Playwright and organisation `.github` repositories. This covers diagrams, documentation, tests and fixes as well as application changes.
 
 ## Branches and review
 
@@ -8,8 +8,13 @@ Use the same workflow in the API, web, database and Playwright repositories. The
 | --- | --- | --- |
 | `main` | Default branch and stable releases | Pull request with one approving review. No direct pushes, force pushes or deletion. |
 | `dev` | Integrated work for the next release | Pull request required. No direct pushes, force pushes or deletion. No minimum approvals during initial setup. |
-| `feature/KAN-123-short-name` | One Jira story | Start from the latest dev and open a pull request back to dev. |
-| `fix/KAN-123-short-name` or `docs/KAN-123-short-name` | Defect or documentation work | Follow the same review path as a feature. |
+| `feature/KAN-123-short-name` | One reviewable change | Branch from the latest dev before editing. Open a pull request back to dev. |
+
+## Choose the Jira key before editing
+
+- Use a story, task or subtask key for independent work. For example, a revision of the context diagram belongs on `feature/KAN-17-revise-system-context`.
+- Use an epic key for a small shared change spanning multiple stories. Split large epics into short branches for each independently reviewable item.
+- Use the same key in each affected repository. Keep the description short, lowercase and hyphenated. Avoid unrelated edits and long-lived epic branches.
 
 Request peer review on dev whenever possible. Once a second reviewer has write access, consider requiring one approval on dev too. The author cannot approve their own release. The branch name format and the choice of PR source are team conventions. GitHub enforces the protected branch rules above. Required automated checks can be added after real workflows exist.
 
@@ -36,8 +41,11 @@ Example commit message and PR title — **KAN-8 Confirm a prescription without d
 
 ## Merge and release
 
+- **Check the feature branch.** For diagrams, reopen the editable file, inspect the exported preview, verify labels and connectors, and check the diagram against the acceptance criteria. For documents, check formatting, links and references. For code, run the relevant build and tests. Record actual results and any unverified checks in the PR.
 - Select **dev** as the base for feature PRs. GitHub may suggest main because it is the default. Review the diff, run the relevant checks and squash the feature PR with the Jira key in the title.
+- **Verify the integrated result on dev** before proposing a release. Resolve failures through another feature PR. Never promote a feature branch directly into main.
 - For a release, open a PR from **dev into main**. List included Jira keys, linked PRs, matching repository revisions, migration order and verification results. Obtain one eligible teammate's approval. Use a merge commit to preserve shared history between the long-lived branches.
+- **Publish the wiki after main.** Keep the editable source and reviewable documentation in a protected repository. The separate wiki is a publication copy. Sync only released content and check its rendered links and images.
 - Delete only merged short-lived branches. If a change lands on main outside the release path, bring it back to dev through a PR. Never reset a shared branch to reconcile changes.
 
 ## Maintainer checklist
