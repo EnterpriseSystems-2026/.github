@@ -1,6 +1,8 @@
 # Contributing to the Prescription Management System
 
-Use **feature branch → dev → main** in the API, web, database, Playwright and organisation `.github` repositories. This covers diagrams, documentation, tests and fixes as well as application changes.
+Use **feature branch → dev → main** in the API, web, database, Playwright, documentation and organisation `.github` repositories. This covers diagrams, documentation, tests and fixes as well as application changes.
+
+Keep shared plans, requirements, testing guidance and diagrams in [prescription-management-docs](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/dev). Keep repository setup instructions with the component.
 
 ## Branches and review
 
@@ -45,10 +47,10 @@ Example commit message and PR title — **KAN-8 Confirm a prescription without d
 - Select **dev** as the base for feature PRs. GitHub may suggest main because it is the default. Review the diff, run the relevant checks and squash the feature PR with the Jira key in the title.
 - **Verify the integrated result on dev** before proposing a release. Resolve failures through another feature PR. Never promote a feature branch directly into main.
 - For a release, open a PR from **dev into main**. List included Jira keys, linked PRs, matching repository revisions, migration order and verification results. Obtain one eligible teammate's approval. Use a merge commit to preserve shared history between the long-lived branches.
-- **Publish the wiki after main.** Keep the editable source and reviewable documentation in a protected repository. The separate wiki is a publication copy. Sync only released content and check its rendered links and images.
+- **Wiki navigation.** Link to the shared documentation index and label dev links as drafts. Publish release content only after main approval.
 - Delete only merged short-lived branches. If a change lands on main outside the release path, bring it back to dev through a PR. Never reset a shared branch to reconcile changes.
 
 ## Maintainer checklist
 
 - In GitHub, open **Settings → Rules → Rulesets** to inspect **Protect main** and **Protect dev**. Both target exact branch names. Keep at least one eligible reviewer available before releasing.
-- In Jira, have an administrator connect **GitHub for Atlassian** to the correct site and organisation. Select the four project repositories and verify the first real branch appears in Jira. A chat connection to Atlassian alone does not sync GitHub activity. See [Atlassian's linking guide](https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app).
+- In Jira, have an administrator connect **GitHub for Atlassian** to the correct site and organisation. Select the four implementation repositories and verify the first real branch appears in Jira. A chat connection to Atlassian alone does not sync GitHub activity. See [Atlassian's linking guide](https://support.atlassian.com/jira-cloud-administration/docs/use-the-github-for-jira-app).
