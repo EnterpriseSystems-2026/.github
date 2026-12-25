@@ -21,6 +21,8 @@ A staff member at Store A verifies a customer’s ID and confirms one item. Stoc
 
 ## Delivery plan
 
+[Design plan and diagram backlog](https://github.com/EnterpriseSystems-2026/.github/blob/main/Design-plan.md)
+
 [Scrum workflow and Gantt chart](https://github.com/EnterpriseSystems-2026/.github/blob/main/Scrum-and-release-plan.md) · [Project wiki](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki)
 
 We plan to work in two-week Scrum sprints using Jira. Our target architecture places the frontend and API on separate Azure App Service apps. Only the API connects to Azure Database for MySQL Flexible Server. GitHub Actions will run automated checks.
