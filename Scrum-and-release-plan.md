@@ -1,0 +1,78 @@
+# Scrum workflow and release plan
+
+**COMP70047 · Prescription Management System · Three-person team**
+
+Use the [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) for prioritisation and the [board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) for work in an active sprint. Jira records actual progress. This plan gives the team a forecast to review together.
+
+## Gantt chart
+
+**Proposed dates only.** The first two iterations target a demonstrable prototype. The third depends on capacity and feedback. Confirm holiday availability before committing dates. No bar represents completed work.
+
+```mermaid
+gantt
+    title COMP70047 delivery forecast
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    tickInterval 1week
+    todayMarker off
+    section Sprint 1
+    Customer and inventory lookup     :s1, 2026-12-28, 14d
+    First integrated journey          :j1, 2027-01-04, 7d
+    Review and retrospective          :milestone, r1, 2027-01-10, 0d
+    section Sprint 2
+    Verification and stock controls   :s2, after s1, 14d
+    Reports and acceptance checks     :j2, 2027-01-11, 14d
+    Core demo and retrospective       :milestone, r2, 2027-01-24, 0d
+    section Optional Sprint 3
+    Feedback and release checks       :s3, after s2, 14d
+    Release target                    :milestone, rel, 2027-02-05, 0d
+    section Assessment
+    Evidence and individual reflection :ev, 2026-12-28, 42d
+    Submission checks                 :pack, 2027-02-08, 2d
+    Submission deadline               :milestone, due, 2027-02-10, 0d
+```
+
+| Window | Proposed scope | Review question |
+| --- | --- | --- |
+| 28 Dec 2026–10 Jan 2027 | KAN-4 customer verification, KAN-5 history and KAN-6 stock. Include a small part of KAN-7 and KAN-8 if capacity permits. | Can staff identify the right customer and see the right store balance? Show one blocked and one successful path if integrated. |
+| 11–24 Jan | Finish KAN-7 ID checks and KAN-8 confirmation. Include KAN-9 warnings and KAN-10 reports. | Do refusal, retry and competing requests produce the correct totals? Can another member repeat the demo? |
+| 25 Jan–7 Feb, optional | Select improvements from actual feedback. Aim to verify the release by 5 Feb, before semester closure on 6 Feb. | What changed because of feedback? Can the team reproduce the release from the recorded revisions? |
+| 8–10 Feb | Verify submission packaging and individual evidence. Both assessments are due 10 February 2027. | Have the team checked the upload time, forms, files and receipts? |
+
+If only two sprints are available, include installation and handover in Sprint 2. Keep partially delivered stories open. A sprint date alone never changes a ticket's status.
+
+## Jira workflow
+
+| Board column | Jira status | When to move the item here |
+| --- | --- | --- |
+| To Do | To Do | A new story records the user, need and value. It can remain in the backlog without a sprint. |
+| In Refinement | In Refinement | The team is clarifying scope, examples, dependencies and unanswered questions. |
+| Ready for Dev | Ready for Dev | The team understands the acceptance criteria, failure cases, dependencies and estimate. A ready item can still be unscheduled. |
+| In Development | In Progress | Someone has begun the agreed work. Jira retains its shared In Progress status. Link the branch when one exists. |
+| In Review | In Review | The author has provided a reviewable change, evidence of their own checks and a request for peer review. |
+| In QA | In QA | The reviewed increment is available for independent acceptance checks. Record version, expected result, actual result and evidence. |
+| Ready for Deployment | Ready for Deployment | QA passed. The team has identified release revisions, dependencies and recovery steps. This is unfinished work. |
+| In Production / Done | In Production | The release reached the agreed production target and a post-deployment check passed. Record the release and result. |
+| In Production / Done | Done | A non-deployment item, such as a reviewed document, meets its acceptance criteria. Do not use this to bypass a required release. |
+
+**Exceptions.** Return failed reviews and QA failures to In Development with the reason and a reproducible example. Flag blocked work in its current column with the blocker, responsible person and next check. After a rollback, reopen affected work and record what happened. These are team conventions. Column order does not enforce transitions.
+
+## Two-week Scrum routine
+
+| Event | Suggested timing | Output |
+| --- | --- | --- |
+| Planning | Day 1, 45 minutes | Agree one sprint goal, actual availability, eligible stories and the smallest integrated demonstration. |
+| Daily Scrum | Each working day, 15 minutes | Check progress towards the goal, surface blockers and adjust the plan. Finish open reviews before taking more work. |
+| Refinement | Mid-sprint, 30 minutes | Compare estimates together, split oversized stories and resolve dependencies for the next iteration. |
+| Review | Last working day, 30 minutes | Demonstrate the increment, capture feedback and link decisions to backlog changes. |
+| Retrospective | After review, 20 minutes | Choose one improvement, assign an owner and check its impact in the next iteration. |
+
+Confirm the Product Owner and Scrum Master with the team. The project lead coordinates priorities and evidence, the frontend developer leads staff journeys and browser checks, and the backend developer leads API and database checks. Share review and acceptance work. As a starting point, limit each developer to one active implementation story.
+
+## Traceability and completion
+
+For example, US05 maps to KAN-8. Use a branch such as `feature/KAN-8-confirm-prescription` when implementation is authorised. Include the Jira key in the commit and PR title. Follow the [branch rules](https://github.com/EnterpriseSystems-2026/.github/blob/main/CONTRIBUTING.md) for feature PRs into dev and reviewed releases into main.
+
+Before closing a story, check every acceptance criterion, link related PRs across repositories, record peer review and tests, update relevant documentation and verify the delivery target. Merging a PR alone does not prove deployment. Where production access is unavailable, agree the assessed target explicitly and record the actual environment.
+
+At each review, retain a short record of the sprint goal, demonstrated stories, incomplete items, feedback and next action. Keep individual assessments private. Never present estimates or proposed dates as actual delivery evidence.
