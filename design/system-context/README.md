@@ -26,3 +26,15 @@ The case describes registration checks, customer history, store inventory, repor
 ## Editing
 
 Download the source using GitHub’s **Download raw file** option. In draw.io, choose **File → Open From → Device**. Move a participant as a group, or select its text to edit the label. The arrows and their labels are attached to the groups. Save the original draw.io file, export the updated PNG under the same name and commit both files together. The wiki uses the same image as GitHub.
+
+## KAN-17 walkthrough
+
+Desk review against [the acceptance examples](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/dev/docs/Business-Requirements-and-User-Stories.md) and Assignment.docx images 7–8. The context diagram describes the proposed service. The [paper process](../as-is/README.md) treats the staff roles as assumptions.
+
+| Scenario | What the arrows show | What remains open |
+| --- | --- | --- |
+| KAN-4 and KAN-7 · Failed match or ID check | Counter staff receive the result and tell the customer. The customer has no direct system connection. | Confirm acceptable evidence. A failed match must clear prior details and prevent completion. |
+| KAN-8 · One unit supplied from ten | Staff confirm supply and receive the result and warning. Inventory staff can check the balance. | Expect nine units at this store. Check retries and other stores in the sequence model. |
+| KAN-10 · Manager investigates a supply | The manager sends date, customer and medicine filters and receives completed prescriptions and quantities. | Confirm permitted stores and how corrections appear. Exclude unrelated clinical history. |
+
+**Decision** — Retain the current boundary for team discussion. Its eight directed connections cover these exchanges. The diagram cannot establish transaction order or access controls. Confirm the source of the prescription and the staff role split before accepting the model. Peer review is pending.
